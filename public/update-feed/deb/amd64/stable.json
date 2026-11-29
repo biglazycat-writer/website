@@ -3,19 +3,19 @@
   "version": "0.4.15",
   "channel": "stable",
   "name": "大懒猫写作 0.4.15",
-  "notes": "0.4.15 优化客户端",
-  "publishedAt": "2026-11-29T01:47:32.642Z",
+  "notes": "优化界面细节",
+  "publishedAt": "2026-11-29T09:12:55.419Z",
   "artifacts": [
     {
       "platform": "linux",
       "arch": "amd64",
       "url": "https://api.biglazycatwriter.top/release/0.4.15/biglazycat-desktop_0.4.15_amd64.deb",
       "filename": "biglazycat-desktop_0.4.15_amd64.deb",
-      "size": 46937032,
+      "size": 47240652,
       "digestAlgo": "sha256",
-      "digest": "Ir8zhJ1ub43xzO7O6KyRsOCcjWTm/44eTXOrkQj4yxg=",
+      "digest": "ei/zuWSFqzjdffP63LRl6m/esNYg/XtbDxrRjsfVvo0=",
       "signatureAlgo": "ed25519",
-      "signature": "0fQhmOunMOo8RlhymvmAlCk+msSCgm+pLhgaZchiobX52ohfg2hhp2vORwZoCmav/+Nc+s34bbnmHYzdpfL9Aw=="
+      "signature": "iqts1AjlqPadDdHp1vCKHpyfKJkkt5R2feljG+I6+kJfW614uegZ4BlsPO68mceRae1GrwXejcy6nPg2h5aAAg=="
     }
   ],
   "downloads": [],

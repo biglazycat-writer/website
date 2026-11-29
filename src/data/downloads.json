@@ -22,7 +22,7 @@
       "arch": "amd64",
       "source": "self",
       "filename": "biglazycat-desktop-0.4.15-windows-amd64-installer.exe",
-      "size": 38111939
+      "size": 38412158
     },
     {
       "platform": "macos",
@@ -32,7 +32,7 @@
       "arch": "arm64",
       "source": "self",
       "filename": "biglazycat-desktop-0.4.15-macos-arm64.dmg",
-      "size": 50499160
+      "size": 50781432
     },
     {
       "platform": "macos",
@@ -42,7 +42,7 @@
       "arch": "amd64",
       "source": "self",
       "filename": "biglazycat-desktop-0.4.15-macos-amd64.dmg",
-      "size": 52505506
+      "size": 52868497
     },
     {
       "platform": "linux",
@@ -52,7 +52,7 @@
       "arch": "amd64",
       "source": "self",
       "filename": "biglazycat-desktop-0.4.15-x86_64.AppImage",
-      "size": 110578168
+      "size": 110844408
     },
     {
       "platform": "linux",
@@ -62,7 +62,7 @@
       "arch": "amd64",
       "source": "self",
       "filename": "biglazycat-desktop_0.4.15_amd64.deb",
-      "size": 46937032
+      "size": 47240652
     },
     {
       "platform": "android",
