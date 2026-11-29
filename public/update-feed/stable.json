@@ -1,43 +1,43 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.14",
+  "version": "0.4.15",
   "channel": "stable",
-  "name": "大懒猫写作 0.4.14",
-  "notes": "修复linux激活不了问题",
-  "publishedAt": "2026-11-26T23:22:29.723Z",
+  "name": "大懒猫写作 0.4.15",
+  "notes": "优化PDF翻译功能，增加word，常见文本文件预览",
+  "publishedAt": "2026-11-29T00:56:23.958Z",
   "artifacts": [
     {
       "platform": "darwin",
       "arch": "",
-      "url": "https://api.biglazycatwriter.top/release/0.4.14/biglazycat-desktop-0.4.14-macos-universal-update.zip",
-      "filename": "biglazycat-desktop-0.4.14-macos-universal-update.zip",
-      "size": 89725571,
+      "url": "https://api.biglazycatwriter.top/release/0.4.15/biglazycat-desktop-0.4.15-macos-universal-update.zip",
+      "filename": "biglazycat-desktop-0.4.15-macos-universal-update.zip",
+      "size": 92218676,
       "digestAlgo": "sha256",
-      "digest": "cYxlcTP3oye6HrRtOV0D+fG7fxxC+WYbVMr+m6HH9iY=",
+      "digest": "UTB7uR+0EqsN83mvcn1eiUrzVP6dsHQExXpnDpB+rOo=",
       "signatureAlgo": "ed25519",
-      "signature": "F6HarU7dBzUTUcGyvVzD9g1vMFECSvXPkld/UOhfBqEepAPwZiznnVcbKLJcVcsmpwbbzuuFLJFK3rwkTDixAA=="
+      "signature": "jROnA/tGO9jQap3XrCTlpMfjxoBgVjRxnOCsJ2LrkDSt+2ULYj9SP5yqAJMzOtTW/X3C27G5feCnSkSXYmhNDg=="
     },
     {
       "platform": "linux",
       "arch": "amd64",
-      "url": "https://api.biglazycatwriter.top/release/0.4.14/biglazycat-desktop-0.4.14-x86_64.AppImage",
-      "filename": "biglazycat-desktop-0.4.14-x86_64.AppImage",
-      "size": 109677048,
+      "url": "https://api.biglazycatwriter.top/release/0.4.15/biglazycat-desktop-0.4.15-x86_64.AppImage",
+      "filename": "biglazycat-desktop-0.4.15-x86_64.AppImage",
+      "size": 110447096,
       "digestAlgo": "sha256",
-      "digest": "Twz3F9ckb6KILpUdnHZOQXS6RSSQwbcWr5uypwRaKHw=",
+      "digest": "1SztWycf2MTCaVlS4yuBYqe5XgJL9F/fWFTXjkXZ1+o=",
       "signatureAlgo": "ed25519",
-      "signature": "eK+Fv5xCGD/bNm6Tfbc4m4E6tgkFt/gNmZ3cl1k0ezkpEz2kwOQCyOYCmOZe1J/OcglbzUYJEbaH5ReXS+p6BQ=="
+      "signature": "shoEt/9Bn0VolADRd87xnST2RVuTTjOJZknds3qTU04IjR/y4Nvk0g1TaVLeBU9rApIaeySAID36hlRpPg5WDQ=="
     },
     {
       "platform": "windows",
       "arch": "amd64",
-      "url": "https://api.biglazycatwriter.top/release/0.4.14/biglazycat-desktop-0.4.14-windows-amd64-update.zip",
-      "filename": "biglazycat-desktop-0.4.14-windows-amd64-update.zip",
-      "size": 45073176,
+      "url": "https://api.biglazycatwriter.top/release/0.4.15/biglazycat-desktop-0.4.15-windows-amd64-update.zip",
+      "filename": "biglazycat-desktop-0.4.15-windows-amd64-update.zip",
+      "size": 46423829,
       "digestAlgo": "sha256",
-      "digest": "OyU/e1Zh9LYoQgYwLf3N/M6MD9kR14BoAEv0U5EivA4=",
+      "digest": "MiZRFG+N8UK4OHxnEUW1kxay+bhx7APh4vUTm4b4GDg=",
       "signatureAlgo": "ed25519",
-      "signature": "hcz9xbBmRZPZ8XOTUXRRToEmU5gVq4ePFmC8KlPSYegUbQixIrbqk9zNbHbkLGgD7UfV4J2AXGF/Rsvn+85+BA=="
+      "signature": "xJ/x8Kc/oud/z5iNM19HLz11T4wDbOUQyMELBf14HIVrWM3WYfOSwV/dQol2Qae35eh5rR/buAzIJXZdd9UdAw=="
     }
   ],
   "downloads": [
@@ -46,54 +46,54 @@
       "arch": "arm64",
       "kind": "apk",
       "name": "安卓安装包",
-      "filename": "biglazycat-mobile-v0.4.14-release.apk",
-      "url": "https://api.biglazycatwriter.top/release/0.4.14/biglazycat-mobile-v0.4.14-release.apk",
-      "size": 83691092
+      "filename": "biglazycat-mobile-v0.4.15-release.apk",
+      "url": "https://api.biglazycatwriter.top/release/0.4.15/biglazycat-mobile-v0.4.15-release.apk",
+      "size": 83691944
     },
     {
       "platform": "darwin",
       "arch": "amd64",
       "kind": "dmg",
       "name": "Intel 版本",
-      "filename": "biglazycat-desktop-0.4.14-macos-amd64.dmg",
-      "url": "https://api.biglazycatwriter.top/release/0.4.14/biglazycat-desktop-0.4.14-macos-amd64.dmg",
-      "size": 50861188
+      "filename": "biglazycat-desktop-0.4.15-macos-amd64.dmg",
+      "url": "https://api.biglazycatwriter.top/release/0.4.15/biglazycat-desktop-0.4.15-macos-amd64.dmg",
+      "size": 52408145
     },
     {
       "platform": "darwin",
       "arch": "arm64",
       "kind": "dmg",
       "name": "Apple 芯片版本",
-      "filename": "biglazycat-desktop-0.4.14-macos-arm64.dmg",
-      "url": "https://api.biglazycatwriter.top/release/0.4.14/biglazycat-desktop-0.4.14-macos-arm64.dmg",
-      "size": 49159247
+      "filename": "biglazycat-desktop-0.4.15-macos-arm64.dmg",
+      "url": "https://api.biglazycatwriter.top/release/0.4.15/biglazycat-desktop-0.4.15-macos-arm64.dmg",
+      "size": 50401668
     },
     {
       "platform": "deb",
       "arch": "amd64",
       "kind": "deb",
       "name": "deb 安装包",
-      "filename": "biglazycat-desktop_0.4.14_amd64.deb",
-      "url": "https://api.biglazycatwriter.top/release/0.4.14/biglazycat-desktop_0.4.14_amd64.deb",
-      "size": 45832286
+      "filename": "biglazycat-desktop_0.4.15_amd64.deb",
+      "url": "https://api.biglazycatwriter.top/release/0.4.15/biglazycat-desktop_0.4.15_amd64.deb",
+      "size": 46783826
     },
     {
       "platform": "linux",
       "arch": "amd64",
       "kind": "appimage",
       "name": "AppImage 版本",
-      "filename": "biglazycat-desktop-0.4.14-x86_64.AppImage",
-      "url": "https://api.biglazycatwriter.top/release/0.4.14/biglazycat-desktop-0.4.14-x86_64.AppImage",
-      "size": 109677048
+      "filename": "biglazycat-desktop-0.4.15-x86_64.AppImage",
+      "url": "https://api.biglazycatwriter.top/release/0.4.15/biglazycat-desktop-0.4.15-x86_64.AppImage",
+      "size": 110447096
     },
     {
       "platform": "windows",
       "arch": "amd64",
       "kind": "installer",
       "name": "安装版本",
-      "filename": "biglazycat-desktop-0.4.14-windows-amd64-installer.exe",
-      "url": "https://api.biglazycatwriter.top/release/0.4.14/biglazycat-desktop-0.4.14-windows-amd64-installer.exe",
-      "size": 37196262
+      "filename": "biglazycat-desktop-0.4.15-windows-amd64-installer.exe",
+      "url": "https://api.biglazycatwriter.top/release/0.4.15/biglazycat-desktop-0.4.15-windows-amd64-installer.exe",
+      "size": 38158921
     }
   ],
   "metadata": {}
