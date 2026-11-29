@@ -3,19 +3,19 @@
   "version": "0.4.15",
   "channel": "stable",
   "name": "大懒猫写作 0.4.15",
-  "notes": "优化PDF翻译功能，增加word，常见文本文件预览",
-  "publishedAt": "2026-11-29T00:56:24.816Z",
+  "notes": "0.4.15 优化客户端",
+  "publishedAt": "2026-11-29T01:47:32.642Z",
   "artifacts": [
     {
       "platform": "linux",
       "arch": "amd64",
       "url": "https://api.biglazycatwriter.top/release/0.4.15/biglazycat-desktop_0.4.15_amd64.deb",
       "filename": "biglazycat-desktop_0.4.15_amd64.deb",
-      "size": 46783826,
+      "size": 46937032,
       "digestAlgo": "sha256",
-      "digest": "BKUQ4oWDTaIPPIFTju/0pm5CWbWJcinMPCBgf5wppRI=",
+      "digest": "Ir8zhJ1ub43xzO7O6KyRsOCcjWTm/44eTXOrkQj4yxg=",
       "signatureAlgo": "ed25519",
-      "signature": "DWQJBoPt9uKr2SSYRHXa3iC2KOJ9DKdUuuR3XwNrhJWibHODO4JwMKhfj+q6h8NKOJoDK2c2w1cgeSdEAyRNCg=="
+      "signature": "0fQhmOunMOo8RlhymvmAlCk+msSCgm+pLhgaZchiobX52ohfg2hhp2vORwZoCmav/+Nc+s34bbnmHYzdpfL9Aw=="
     }
   ],
   "downloads": [],
