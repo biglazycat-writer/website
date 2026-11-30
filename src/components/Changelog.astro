@@ -1,0 +1,272 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { parseChangelog } from '../lib/changelog.mjs';
+import zhMd from '../data/changelog/zh-CN.md?raw';
+import enMd from '../data/changelog/en-US.md?raw';
+
+const { language = 'zh-CN' } = Astro.props;
+const english = language === 'en-US';
+const base = import.meta.env.BASE_URL;
+const entries = parseChangelog(english ? enMd : zhMd);
+const canonicalPath = `${base}${english ? 'en/' : ''}changelog/`;
+const home = `${base}${english ? 'en/' : ''}`;
+
+const copy = english
+  ? {
+      title: 'Release notes',
+      latest: 'Latest',
+      empty: 'No release notes yet.',
+      index: 'Versions',
+      brand: 'BigLazyCat Writer',
+    }
+  : {
+      title: '发布日志',
+      latest: '最新',
+      empty: '还没有发布记录。',
+      index: '版本',
+      brand: '大懒猫写作',
+    };
+
+const title = `${copy.title} · ${copy.brand}`;
+const description = english
+  ? 'BigLazyCat Writer release notes: what changed in each version, newest first.'
+  : '大懒猫写作发布日志：按版本记录每次更新带来的新功能、改进与修复，最新的排在最前面。';
+
+const structuredData = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: english ? 'Home' : '首页', item: new URL(home, Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: copy.title, item: new URL(canonicalPath, Astro.site).href },
+    ],
+  },
+];
+---
+
+<Layout title={title} description={description} canonicalPath={canonicalPath} language={language} structuredData={structuredData}>
+  <div class="log-shell">
+    <header class="log-head">
+      <h1>{copy.title}</h1>
+    </header>
+
+    {
+      entries.length === 0 ? (
+        <p class="log-empty">{copy.empty}</p>
+      ) : (
+        <div class="log-body">
+          <aside class="log-index" aria-label={copy.index}>
+            <p>{copy.index}</p>
+            <nav>
+              {entries.map((entry) => (
+                <a href={`#${entry.anchor}`}>
+                  <span>{entry.version}</span>
+                  <time datetime={entry.date}>{entry.date}</time>
+                </a>
+              ))}
+            </nav>
+          </aside>
+          <div class="log-entries">
+            {entries.map((entry, index) => (
+              <article class="log-entry" id={entry.anchor}>
+                <header>
+                  <h2>{entry.version}</h2>
+                  {index === 0 && <span class="log-latest">{copy.latest}</span>}
+                  {entry.date && <time datetime={entry.date}>{entry.date}</time>}
+                </header>
+                <div class="log-prose" set:html={entry.html} />
+              </article>
+            ))}
+          </div>
+        </div>
+      )
+    }
+  </div>
+</Layout>
+
+<style is:global>
+  .log-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(44px, 6vw, 84px) 24px 100px;
+  }
+  .log-head {
+    max-width: 720px;
+    margin-bottom: clamp(28px, 3.6vw, 44px);
+  }
+  .log-head h1 {
+    margin: 0;
+    font-family: var(--portal-serif);
+    font-size: clamp(30px, 4.4vw, 46px);
+    line-height: 1.2;
+    letter-spacing: .01em;
+  }
+  .log-body {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 52px);
+    align-items: start;
+  }
+  /* 版本索引跟着滚动走：日志一长也能一眼跳到某个版本 */
+  .log-index {
+    position: sticky;
+    top: 96px;
+  }
+  .log-index p {
+    margin: 0 0 10px;
+    padding-left: 10px;
+    color: var(--portal-text-4);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+  }
+  .log-index nav {
+    display: block;
+    gap: 0;
+    font-size: 13.5px;
+  }
+  .log-index a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    color: var(--portal-text-2);
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .log-index a:hover {
+    background: var(--portal-ink-soft);
+    color: var(--portal-ink);
+  }
+  .log-index time {
+    color: var(--portal-text-4);
+    font-size: 12px;
+  }
+  .log-entry {
+    padding: clamp(22px, 2.6vw, 30px);
+    background: var(--portal-bg-soft);
+    border: 1px solid var(--portal-border);
+    border-radius: 12px;
+    box-shadow: var(--portal-shadow-sm);
+  }
+  .log-entry + .log-entry {
+    margin-top: 18px;
+  }
+  .log-entry > header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px dashed var(--portal-border-2);
+  }
+  .log-entry h2 {
+    margin: 0;
+    font-family: var(--portal-serif);
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: .01em;
+  }
+  .log-latest {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--portal-ink-soft);
+    color: var(--portal-ink);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+  .log-entry time {
+    margin-left: auto;
+    color: var(--portal-text-4);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  /* 正文来自 Markdown，只能全局命中 */
+  .log-prose {
+    color: var(--portal-text-2);
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .log-prose > :first-child { margin-top: 0; }
+  .log-prose > :last-child { margin-bottom: 0; }
+  .log-prose ul,
+  .log-prose ol {
+    margin: 6px 0;
+    padding-left: 22px;
+  }
+  .log-prose li { margin: 5px 0; }
+  .log-prose li::marker { color: var(--portal-ink); }
+  .log-prose h3 {
+    margin: 18px 0 6px;
+    color: var(--portal-text);
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: .02em;
+  }
+  .log-prose h4 { margin: 14px 0 4px; font-size: 14px; }
+  .log-prose a {
+    color: var(--portal-ink);
+    text-underline-offset: 3px;
+  }
+  .log-prose code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--fill-light);
+    font-size: 13px;
+  }
+  .log-prose pre {
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--fill-light);
+    overflow: auto;
+  }
+  .log-prose pre code { padding: 0; background: none; }
+  .log-prose img {
+    border-radius: 8px;
+    border: 1px solid var(--portal-border);
+  }
+  .log-prose blockquote {
+    margin: 12px 0;
+    padding: 2px 0 2px 14px;
+    border-left: 3px solid var(--portal-ink-line);
+    color: var(--portal-text-3);
+  }
+  .log-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .log-prose th,
+  .log-prose td {
+    padding: 8px 10px;
+    border: 1px solid var(--portal-border);
+    text-align: left;
+  }
+  .log-empty {
+    color: var(--portal-text-3);
+  }
+  @media (max-width: 860px) {
+    .log-body { grid-template-columns: 1fr; gap: 18px; }
+    /* 窄屏把索引横过来，做成一行可以左右滑的版本条 */
+    .log-index {
+      position: static;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .log-index p { display: none; }
+    .log-index nav {
+      display: flex;
+      gap: 8px;
+    }
+    .log-index a {
+      flex: 0 0 auto;
+      gap: 8px;
+      border: 1px solid var(--portal-border);
+      white-space: nowrap;
+    }
+    .log-entry time { margin-left: 0; }
+  }
+</style>
