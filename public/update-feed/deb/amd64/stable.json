@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.16",
+  "version": "0.4.17",
   "channel": "stable",
-  "name": "大懒猫写作 0.4.16",
-  "notes": "增加创作区拖动排序",
-  "publishedAt": "2026-11-30T03:26:22.344Z",
+  "name": "大懒猫写作 0.4.17",
+  "notes": "优化PDF功能，移动端在线更新",
+  "publishedAt": "2026-11-30T10:35:27.325Z",
   "artifacts": [
     {
       "platform": "linux",
       "arch": "amd64",
-      "url": "https://api.biglazycatwriter.top/release/0.4.16/biglazycat-desktop_0.4.16_amd64.deb",
-      "filename": "biglazycat-desktop_0.4.16_amd64.deb",
-      "size": 47359520,
+      "url": "https://api.biglazycatwriter.top/release/0.4.17/biglazycat-desktop_0.4.17_amd64.deb",
+      "filename": "biglazycat-desktop_0.4.17_amd64.deb",
+      "size": 47221740,
       "digestAlgo": "sha256",
-      "digest": "N8bog+2Hvr8EcgkBmUNKf2ea8hx/pRi4u4SCBnnJK7Q=",
+      "digest": "+HywYBOzkoeF2aXFXGAOhupughWFZAjz7/zUh/qtoXk=",
       "signatureAlgo": "ed25519",
-      "signature": "nXCJ3WQH+jZzB+FOElbH39dWRuWBE1AwCDfni8bAHCblsFo+ptVTDnh8tYoIE+VVXauyILnYBdESUTUeWSGiBQ=="
+      "signature": "kCjB9BKnpmb4TAsIASk/bj4tBYyrG0yZnSBfBbJoGwja9ezEAAihxeEy5emSuJXJ4+0neUnB+it9OW0GN6ESBA=="
     }
   ],
   "downloads": [],
