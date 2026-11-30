@@ -49,7 +49,11 @@
       "badges": "Local-first · AI-first · Keyboard-first",
       "alt": "大懒猫 desktop chapter editor formatting an article with text and imagery",
       "altMobile": "大懒猫 mobile reader leaning against the desktop screen, showing the same work",
-      "scrollHint": "Scroll down for more"
+      "scrollHint": "Scroll down for more",
+      "playLabel": "Watch the tour",
+      "playMeta": "1 min 26 sec",
+      "pauseLabel": "Pause",
+      "replayLabel": "Replay"
     },
     "title": "The right tool for every step",
     "subtitle": "The tools you actually reach for when writing 3,000 words a day.",

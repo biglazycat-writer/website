@@ -152,6 +152,164 @@ function ClipPlayer({ play, pause }: { play: string; pause: string }) {
 }
 
 /**
+ * 首屏介绍片：母片 2560×1440、86 秒、135MB，压成 1600 宽的 H.264 后 9.2MB（无音轨，原片是静音录屏），
+ * 界面上的正文小字仍然清晰。首屏默认只显示静态截图，preload="none"，
+ * 不点播放就不下载——不然每个访客都要为一段没看的视频付流量。
+ */
+const INTRO = {
+  src: `${import.meta.env.BASE_URL}portal/video/intro.mp4`,
+  width: 1600,
+  height: 900,
+};
+
+type Phase = "idle" | "loading" | "playing" | "paused" | "ended";
+
+/**
+ * 首屏舞台：截图打底，正中一枚白色播放键，两圈光环不停外扩，催促点击。
+ * 点开就在同一块位置换成视频播放（加载中保留截图 + 转圈，不闪黑屏）；
+ * 播放中整块区域点一下即暂停，按钮缩成左下角一枚小胶囊，鼠标移入才出现。
+ * 播完停在末帧并给「重新播放」，滚出视野自动暂停。
+ */
+function HeroStage({
+  alt,
+  altMobile,
+  playLabel,
+  playMeta,
+  pauseLabel,
+  replayLabel,
+}: {
+  alt: string;
+  altMobile: string;
+  playLabel: string;
+  playMeta: string;
+  pauseLabel: string;
+  replayLabel: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [phase, setPhase] = useState<Phase>("idle");
+  // 视频真正出帧之后才淡入：加载中留着静态截图，点击不会先被一片黑打断
+  const [revealed, setRevealed] = useState(false);
+
+  const start = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.ended) video.currentTime = 0;
+    // 没有音轨，点击手势内直接播放不会被浏览器拦截；真被拦下就退回封面
+    void video.play().catch(() => setPhase(revealed ? "paused" : "idle"));
+  };
+
+  const activate = () => {
+    if (phase === "idle") {
+      setPhase("loading");
+      start();
+      return;
+    }
+    if (phase === "loading") return;
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) start();
+    else video.pause();
+  };
+
+  // 滚出视野就暂停：读者已经在看下一节，没必要继续解码耗电
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting && !video.paused) video.pause();
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  const playing = phase === "playing";
+  const label =
+    phase === "ended" ? replayLabel : phase === "idle" ? `${playLabel} · ${playMeta}` : playLabel;
+
+  return (
+    <div
+      className={styles.heroDevices}
+      data-active={phase === "idle" ? "false" : "true"}
+      data-revealed={revealed ? "true" : "false"}
+    >
+      {/* 优先 AVIF：同体积下细节更实，界面文字在高分屏上更清晰；不支持时回落 WebP */}
+      <picture>
+        <source
+          type="image/avif"
+          srcSet={`${import.meta.env.BASE_URL}portal/screenshots/hero-desktop.avif`}
+        />
+        <img
+          className={styles.heroDesktop}
+          src={`${import.meta.env.BASE_URL}portal/screenshots/hero-desktop.webp`}
+          alt={alt}
+          width={1948}
+          height={1069}
+          decoding="async"
+          fetchPriority="high"
+        />
+      </picture>
+      <video
+        ref={videoRef}
+        className={styles.heroVideo}
+        width={INTRO.width}
+        height={INTRO.height}
+        preload="none"
+        playsInline
+        disablePictureInPicture
+        onPlaying={() => {
+          setRevealed(true);
+          setPhase("playing");
+        }}
+        onPause={(event) => {
+          // ended 也会触发 pause：末帧留给「重新播放」，别在这里打断
+          if (!event.currentTarget.ended) setPhase("paused");
+        }}
+        onEnded={() => setPhase("ended")}
+        onError={() => {
+          setRevealed(false);
+          setPhase("idle");
+        }}
+      >
+        <source src={INTRO.src} type="video/mp4" />
+      </video>
+      <img
+        className={styles.heroMobile}
+        src={`${import.meta.env.BASE_URL}portal/screenshots/hero-mobile.webp`}
+        alt={altMobile}
+        width={1012}
+        height={2195}
+        decoding="async"
+      />
+      <button
+        type="button"
+        className={styles.heroHit}
+        data-playing={playing ? "true" : "false"}
+        aria-label={playing ? pauseLabel : label}
+        onClick={activate}
+      >
+        <span className={styles.heroDisc} data-phase={phase}>
+          {phase === "loading" ? (
+            <span className={styles.heroSpinner} aria-hidden="true" />
+          ) : (
+            <Play className={styles.heroPlayIcon} size={28} strokeWidth={0} fill="currentColor" aria-hidden="true" />
+          )}
+        </span>
+        <span className={styles.heroLabel} aria-hidden="true">
+          {label}
+        </span>
+        <span className={styles.heroChip} aria-hidden="true">
+          <Pause size={12} strokeWidth={2.4} />
+          {pauseLabel}
+        </span>
+      </button>
+    </div>
+  );
+}
+
+/**
  * 倾斜展开的主题样张：挑四套气质差异最大的内置主题（原 PortalThemes 栏并入场景区）。
  * 样张是预渲染好的真实图片素材（public/portal/themes/*.webp，由编辑器同源的主题 CSS 渲染成图）。
  */
@@ -365,32 +523,14 @@ export function PortalFeatures() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1.1, delay: 0.18, ease: EASE }}
         >
-          <div className={styles.heroDevices}>
-            {/* 优先 AVIF：同体积下细节更实，界面文字在高分屏上更清晰；不支持时回落 WebP */}
-            <picture>
-              <source
-                type="image/avif"
-                srcSet={`${import.meta.env.BASE_URL}portal/screenshots/hero-desktop.avif`}
-              />
-              <img
-                className={styles.heroDesktop}
-                src={`${import.meta.env.BASE_URL}portal/screenshots/hero-desktop.webp`}
-                alt={t("features.hero.alt")}
-                width={1948}
-                height={1069}
-                decoding="async"
-                fetchPriority="high"
-              />
-            </picture>
-            <img
-              className={styles.heroMobile}
-              src={`${import.meta.env.BASE_URL}portal/screenshots/hero-mobile.webp`}
-              alt={t("features.hero.altMobile")}
-              width={1012}
-              height={2195}
-              decoding="async"
-            />
-          </div>
+          <HeroStage
+            alt={t("features.hero.alt")}
+            altMobile={t("features.hero.altMobile")}
+            playLabel={t("features.hero.playLabel")}
+            playMeta={t("features.hero.playMeta")}
+            pauseLabel={t("features.hero.pauseLabel")}
+            replayLabel={t("features.hero.replayLabel")}
+          />
         </motion.div>
         {/* 首屏底部滚动提示：截图下沿预留的 48px 空隙正好容纳它 */}
         <motion.a

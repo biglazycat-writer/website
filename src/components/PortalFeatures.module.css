@@ -224,6 +224,198 @@
   transform: rotate(-7deg);
   transform-origin: 0 0;
   filter: drop-shadow(14px 22px 24px rgba(24, 24, 26, .32));
+  transition: opacity .4s ease;
+}
+
+/* 视频接管画面后收起倚靠的手机：它正好压在演示内容上，会挡视线 */
+.heroDevices[data-active="true"] .heroMobile {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 视频铺满整块舞台：16:9 的片子塞进 1.822:1 的框，cover 只裁掉上下不到 1%，
+   换来四周严丝合缝、不露黑边。出帧前保持隐藏，让静态截图继续顶住画面。 */
+.heroVideo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #0b0b0d;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s ease, visibility .5s ease;
+}
+
+.heroDevices[data-revealed="true"] .heroVideo {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 整块画面就是一个开关：键盘可聚焦，播放中再点一下即暂停 */
+.heroHit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.4vw, 18px);
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(24, 24, 26, .05);
+  color: var(--portal-ink);
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .35s ease;
+}
+
+.heroHit:hover {
+  background: rgba(24, 24, 26, .09);
+}
+
+.heroHit[data-playing="true"] {
+  background: transparent;
+}
+
+.heroHit:focus-visible {
+  outline: 2px solid var(--portal-ink);
+  outline-offset: 3px;
+}
+
+/* 白色播放键：界面截图本来就偏白，靠深投影和一圈细边把自己托出来 */
+.heroDisc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(60px, 6vw, 92px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .96);
+  color: var(--portal-ink);
+  box-shadow:
+    0 0 0 1px rgba(24, 24, 26, .06),
+    0 2px 8px rgba(24, 24, 26, .18),
+    0 18px 38px -12px rgba(24, 24, 26, .5);
+  transition: transform .3s cubic-bezier(.16, 1, .3, 1), box-shadow .3s ease, opacity .25s ease;
+}
+
+/* 两圈光环错开 1.6 秒向外扩散淡出：不闪屏、不抖动，只给一点呼吸感催点击 */
+.heroDisc::before,
+.heroDisc::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .85);
+  pointer-events: none;
+  animation: heroRing 3.2s cubic-bezier(.2, .6, .3, 1) infinite;
+}
+
+.heroDisc::after {
+  animation-delay: 1.6s;
+}
+
+/* 转圈时不必再扩散光圈，两条动画叠在一起会显得慌 */
+.heroDisc[data-phase="loading"]::before,
+.heroDisc[data-phase="loading"]::after {
+  animation: none;
+  opacity: 0;
+}
+
+.heroHit:hover .heroDisc {
+  transform: scale(1.07);
+  box-shadow:
+    0 0 0 1px rgba(24, 24, 26, .06),
+    0 4px 10px rgba(24, 24, 26, .2),
+    0 22px 46px -12px rgba(24, 24, 26, .55);
+}
+
+.heroPlayIcon {
+  margin-left: 2px; /* 三角形视觉重心偏左，往右挪 1~2px 才在圆里居中 */
+  animation: heroIconBreathe 2.4s ease-in-out infinite;
+}
+
+.heroSpinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(24, 24, 26, .16);
+  border-top-color: var(--portal-ink);
+  animation: heroSpin .8s linear infinite;
+}
+
+/* 播放键下方的说明胶囊：写清点开是什么、要多长时间 */
+.heroLabel {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(24, 24, 26, .78);
+  color: #fff;
+  font-size: clamp(12px, .95vw, 13.5px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  transition: opacity .25s ease, transform .3s cubic-bezier(.16, 1, .3, 1);
+}
+
+.heroHit:hover .heroLabel {
+  transform: translateY(-1px);
+}
+
+/* 播放中把大按钮整体收掉，画面干净；暂停胶囊平时隐形，移入或聚焦才出现 */
+.heroHit[data-playing="true"] .heroDisc,
+.heroHit[data-playing="true"] .heroLabel {
+  opacity: 0;
+  transform: scale(.92);
+  pointer-events: none;
+}
+
+.heroChip {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(24, 24, 26, .72);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease;
+}
+
+.heroHit[data-playing="true"]:hover .heroChip,
+.heroHit[data-playing="true"]:focus-visible .heroChip {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes heroRing {
+  0% { transform: scale(1); opacity: .85; }
+  100% { transform: scale(1.95); opacity: 0; }
+}
+
+@keyframes heroIconBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@keyframes heroSpin {
+  to { transform: rotate(360deg); }
 }
 
 /* 首屏底部滚动提示箭头：呼吸式上下浮动，落在截图下沿预留的空隙里 */
@@ -641,6 +833,8 @@
 @media (prefers-reduced-motion: reduce) {
   .caret { animation: none; }
   .heroScroll { animation: none; }
+  /* 光环与呼吸留给动画偏好开着的读者；这里只留静态的播放键 */
+  .heroDisc::before, .heroDisc::after, .heroPlayIcon { animation: none; }
 }
 
 @media (max-width: 1180px) {
