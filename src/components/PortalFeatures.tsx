@@ -174,14 +174,12 @@ function HeroStage({
   alt,
   altMobile,
   playLabel,
-  playMeta,
   pauseLabel,
   replayLabel,
 }: {
   alt: string;
   altMobile: string;
   playLabel: string;
-  playMeta: string;
   pauseLabel: string;
   replayLabel: string;
 }) {
@@ -226,8 +224,8 @@ function HeroStage({
   }, []);
 
   const playing = phase === "playing";
-  const label =
-    phase === "ended" ? replayLabel : phase === "idle" ? `${playLabel} · ${playMeta}` : playLabel;
+  // 画面里不再放文字说明，只有键盘/读屏需要知道这枚按钮此刻是干什么的
+  const actionLabel = phase === "ended" ? replayLabel : playLabel;
 
   return (
     <div
@@ -287,7 +285,7 @@ function HeroStage({
         type="button"
         className={styles.heroHit}
         data-playing={playing ? "true" : "false"}
-        aria-label={playing ? pauseLabel : label}
+        aria-label={playing ? pauseLabel : actionLabel}
         onClick={activate}
       >
         <span className={styles.heroDisc} data-phase={phase}>
@@ -296,9 +294,6 @@ function HeroStage({
           ) : (
             <Play className={styles.heroPlayIcon} size={28} strokeWidth={0} fill="currentColor" aria-hidden="true" />
           )}
-        </span>
-        <span className={styles.heroLabel} aria-hidden="true">
-          {label}
         </span>
         <span className={styles.heroChip} aria-hidden="true">
           <Pause size={12} strokeWidth={2.4} />
@@ -527,7 +522,6 @@ export function PortalFeatures() {
             alt={t("features.hero.alt")}
             altMobile={t("features.hero.altMobile")}
             playLabel={t("features.hero.playLabel")}
-            playMeta={t("features.hero.playMeta")}
             pauseLabel={t("features.hero.pauseLabel")}
             replayLabel={t("features.hero.replayLabel")}
           />
