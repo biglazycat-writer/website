@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.18",
+  "version": "0.4.19",
   "channel": "stable",
-  "name": "大懒猫写作 0.4.18",
-  "notes": "插件可以并排显示在编辑器右侧，边写边审稿；重启后回到上次打开的文稿\n\n- 插件 API 修订 9：插件视图可绑定当前文稿，在编辑器右侧并排或独立弹窗打开；新增全文与选区审稿、按范围改写，宿主核对原文后再落到编辑器。\n- 插件页新增「入口与显示」：文稿视图的打开方式、插件功能入口位置都在这里设置，下次打开生效。\n- 主窗口重启后回到上次打开的文稿；打开文稿不再重扫整个目录。\n- 写作区：光标跟随滚动，Wiki 链接在代码块里不再触发补全，补全后不再误关。\n- 输入法与窗口：AI 对话框候选框定位、窗口拖动与缩放更稳，插件窗口的显示与渲染进程异常处理更可靠。\n- 联网搜索与网页读取：搜索词不再被「官网」「下载」这类泛词带偏，网页按响应声明的真实编码解码。\n\n使用修订 9 能力的插件需要声明最低客户端 0.4.18；已发布的旧插件行为不变。",
-  "publishedAt": "2026-12-02T23:36:37.066Z",
+  "name": "大懒猫写作 0.4.19",
+  "notes": "文章编辑器增加拖动折叠功能，优化在线更新问题，增加发布日志跳转官网查看",
+  "publishedAt": "2026-12-03T14:36:45.831Z",
   "artifacts": [
     {
       "platform": "linux",
       "arch": "amd64",
-      "url": "https://api.biglazycatwriter.top/release/0.4.18/biglazycat-desktop_0.4.18_amd64.deb",
-      "filename": "biglazycat-desktop_0.4.18_amd64.deb",
-      "size": 47219662,
+      "url": "https://api.biglazycatwriter.top/release/0.4.19/biglazycat-desktop_0.4.19_amd64.deb",
+      "filename": "biglazycat-desktop_0.4.19_amd64.deb",
+      "size": 47324388,
       "digestAlgo": "sha256",
-      "digest": "hYtxao6ZMQIA8kvCsn6Tved8JZxvsz4R2T/nYzEatwk=",
+      "digest": "Bgzy8g5HC56Asj9qQ66adgBx+SRKq/9tlQB5H2sY7Fs=",
       "signatureAlgo": "ed25519",
-      "signature": "GkByTAfXbpcs9PFEqjq0kDlEu9AJ7UBA/s2okcuwQvjL2HJ9MBn1lLYaogc9IAs1Aysz11eQCOL6syxI4e7tAw=="
+      "signature": "TDVpquvLQmuhxy/Z4flnVMT/g7mReQxU225YQde4vs1eT829EDS21BT0UFKsu7n5PsZ2RXwRB5Io7wUTw6umCQ=="
     }
   ],
   "downloads": [],
