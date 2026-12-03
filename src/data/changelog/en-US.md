@@ -16,6 +16,24 @@ Versions 0.4.7, 0.4.8 and 0.4.10 were never released on their own: their changes
 shipped inside 0.4.9 and 0.4.11, which is why the list skips those numbers.
 -->
 
+## 0.4.18 · 2026-12-03
+
+### New
+- Plugins can sit beside the editor on the right, so you can write and review at once; the main window reopens the last document after a restart.
+- Plugin API revision 9: a plugin view can bind to the current document and open next to the editor or in its own window, with document and selection review plus range rewrites that the host verifies before writing back.
+- The plugin page gains "Entry points and display": choose how document views open and where plugin feature entries appear; changes apply the next time.
+
+### Improved
+- Opening a document no longer rescans the whole folder.
+- The writing area scrolls with the cursor.
+- Input methods and windows: the AI dialog popup is positioned more accurately, window dragging and resizing are steadier, and plugin windows handle display and renderer failures more reliably.
+
+### Fixed
+- Wiki links no longer trigger completion inside code blocks, and completion no longer closes by mistake.
+- Web search and page reading: queries are no longer pulled off course by generic words such as "official site" or "download", and pages are decoded using the encoding they declare.
+
+Plugins that use revision 9 must declare a minimum client version of 0.4.18; existing plugins keep their behaviour.
+
 ## 0.4.17 · 2026-11-30
 
 ### New
