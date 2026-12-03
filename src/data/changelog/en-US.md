@@ -16,6 +16,16 @@ Versions 0.4.7, 0.4.8 and 0.4.10 were never released on their own: their changes
 shipped inside 0.4.9 and 0.4.11, which is why the list skips those numbers.
 -->
 
+## 0.4.19 · 2026-12-03
+
+### New
+- The article editor gains block handles: drag one to move a whole block (arrow keys work too), and collapse or expand everything under a heading from the handle on its left, which makes long documents easier to navigate.
+- Settings → About updates adds "Release notes", which opens the changelog on the official site in your system browser.
+
+### Improved
+- Online updates are steadier: update information comes from a single source, and a failed check now says "Update check failed" and offers a "Download the latest version from the website" link instead of a generic error.
+- Folders are read on demand: entries load when you expand a folder, a failed read can be retried, and long folders offer "Show more".
+
 ## 0.4.18 · 2026-12-03
 
 ### New
