@@ -16,6 +16,22 @@ Versions 0.4.7, 0.4.8 and 0.4.10 were never released on their own: their changes
 shipped inside 0.4.9 and 0.4.11, which is why the list skips those numbers.
 -->
 
+## 0.4.20 · 2026-12-05
+
+### New
+- Keep window on top: a pin button in the window controls holds the current window above other apps, so you can check references without switching back and forth. In a Wayland session the system window menu handles this instead.
+- The text editor can set a Chinese font and a Latin/number font separately — Songti for Chinese with a monospaced font for code and numbers, for example; "Reset typography" goes back to following the editor.
+- The text editor can format code: JSON and XML are re-indented, and bracketed languages such as Java, Go, Rust and CSS are re-indented to the current indent width. Invalid content gets a message and the text is left untouched.
+- The browser's default favorites add WeChat Official Account and Bilibili.
+
+### Improved
+- Plugin views now open beside the editor on the right by default, so you see the result as you write; switch to a separate window once under Plugins → Entry points and display.
+- Closing a side-by-side or popup plugin view now hides the window before tearing it down, so no error frame flashes.
+
+### Fixed
+- Fixed weak contrast on some text, borders and dividers in the dark theme.
+- Fixed mind maps embedded in a dark document being drawn with the light palette (a row of white second-level nodes); they now follow the app appearance unless "follow appearance" is turned off in the map.
+
 ## 0.4.19 · 2026-12-03
 
 ### New
