@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03T10:45:00Z",
+  "updatedAt": "2026-12-05T15:09:32Z",
   "plugins": [
     {
       "id": "blc-plugin-publish",
@@ -11,10 +11,23 @@
       "author": "大懒猫写作",
       "category": "publishing",
       "icon": "publish",
-      "features": ["编辑器内实时预览", "3 套公众号排版", "封面裁剪与图片处理", "定时发表与草稿箱"],
-      "featuresEn": ["Live preview in the editor", "3 Official Account themes", "Cover cropping & images", "Scheduling & drafts"],
+      "features": ["编辑器内实时预览", "4 套公众号排版", "素材库与 GIF 发布", "封面裁剪与图片处理", "定时发表与草稿箱"],
+      "featuresEn": ["Live preview in the editor", "4 Official Account themes", "Asset library & GIF publishing", "Cover cropping & images", "Scheduling & drafts"],
       "homepage": "https://github.com/biglazycat-writer/blc-plugin-publish",
       "releases": [
+        {
+          "version": "0.2.7",
+          "minimumClientVersion": "0.4.18",
+          "apiVersion": 1,
+          "minimumApiRevision": 9,
+          "platforms": ["windows/amd64", "windows/arm64", "darwin/amd64", "darwin/arm64", "linux/amd64", "linux/arm64"],
+          "size": 1230248,
+          "sha256": "0073ca8952245c130feb73d2f6ee3bbeb198834d46ab1368e4143dfdc0739e7f",
+          "downloads": [
+            {"id": "official", "name": "官网", "nameEn": "Official mirror", "url": "https://biglazycatwriter.top/plugins/packages/blc-plugin-publish-0.2.7.tgz"},
+            {"id": "github", "name": "GitHub", "nameEn": "GitHub", "url": "https://github.com/biglazycat-writer/blc-plugin-publish/releases/download/v0.2.7/blc-plugin-publish-0.2.7.tgz"}
+          ]
+        },
         {
           "version": "0.2.6",
           "minimumClientVersion": "0.4.18",
