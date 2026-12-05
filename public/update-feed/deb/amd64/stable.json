@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.19",
+  "version": "0.4.20",
   "channel": "stable",
-  "name": "大懒猫写作 0.4.19",
-  "notes": "文章编辑器增加拖动折叠功能，优化在线更新问题，增加发布日志跳转官网查看",
-  "publishedAt": "2026-12-03T14:36:45.831Z",
+  "name": "大懒猫写作 0.4.20",
+  "notes": "优化插件机制，界面性能",
+  "publishedAt": "2026-12-05T23:37:36.470Z",
   "artifacts": [
     {
       "platform": "linux",
       "arch": "amd64",
-      "url": "https://api.biglazycatwriter.top/release/0.4.19/biglazycat-desktop_0.4.19_amd64.deb",
-      "filename": "biglazycat-desktop_0.4.19_amd64.deb",
-      "size": 47324388,
+      "url": "https://api.biglazycatwriter.top/release/0.4.20/biglazycat-desktop_0.4.20_amd64.deb",
+      "filename": "biglazycat-desktop_0.4.20_amd64.deb",
+      "size": 47158070,
       "digestAlgo": "sha256",
-      "digest": "Bgzy8g5HC56Asj9qQ66adgBx+SRKq/9tlQB5H2sY7Fs=",
+      "digest": "LAmoFPMgYDjDITqt5DP4iYyvoGusNR/ntKUpoOldedM=",
       "signatureAlgo": "ed25519",
-      "signature": "TDVpquvLQmuhxy/Z4flnVMT/g7mReQxU225YQde4vs1eT829EDS21BT0UFKsu7n5PsZ2RXwRB5Io7wUTw6umCQ=="
+      "signature": "PHZLC5fJdEjhazY2Fbb2sLT13wXHKUKDvqKLFzGjO+KY/XrBBVUpR7SwmQ0veApcQfCnFvrJv77hHJqv9+dZBw=="
     }
   ],
   "downloads": [],

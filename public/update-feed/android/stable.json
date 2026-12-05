@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.19",
-  "versionCode": 4021,
+  "version": "0.4.20",
+  "versionCode": 4022,
   "signerSha256": "696ce61d7ffdf92d139b3c178e62336bf1bcd97f6fa90a20b351890b58038586",
-  "notes": "文章编辑器增加拖动折叠功能，优化在线更新问题，增加发布日志跳转官网查看",
-  "url": "https://api.biglazycatwriter.top/release/android/4021/biglazycat-mobile-v0.4.19-release.apk",
+  "notes": "优化插件机制，界面性能",
+  "url": "https://api.biglazycatwriter.top/release/android/4022/biglazycat-mobile-v0.4.20-release.apk",
   "size": 43047025,
-  "sha256": "ca58867374451f138f0bdf78f9031502b759b7925c6454d69328b66943db126d"
+  "sha256": "a4c7d10b2f6b7168e154ce5e196b1d62e1bdb1582963f143bfc35c42d4e9d206"
 }
