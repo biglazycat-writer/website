@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.20",
-  "versionCode": 4022,
+  "version": "0.4.21",
+  "versionCode": 4023,
   "signerSha256": "696ce61d7ffdf92d139b3c178e62336bf1bcd97f6fa90a20b351890b58038586",
-  "notes": "优化插件机制，界面性能",
-  "url": "https://api.biglazycatwriter.top/release/android/4022/biglazycat-mobile-v0.4.20-release.apk",
+  "notes": "优化Agent功能，增加审阅功能",
+  "url": "https://api.biglazycatwriter.top/release/android/4023/biglazycat-mobile-v0.4.21-release.apk",
   "size": 43047025,
-  "sha256": "a4c7d10b2f6b7168e154ce5e196b1d62e1bdb1582963f143bfc35c42d4e9d206"
+  "sha256": "0e20fba0259084a145da557f4b6ea1ed994077d97a7893d624506d7765c0bef9"
 }

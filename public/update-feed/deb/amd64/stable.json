@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.20",
+  "version": "0.4.21",
   "channel": "stable",
-  "name": "大懒猫写作 0.4.20",
-  "notes": "优化插件机制，界面性能",
-  "publishedAt": "2026-12-05T23:37:36.470Z",
+  "name": "大懒猫写作 0.4.21",
+  "notes": "优化Agent功能，增加审阅功能",
+  "publishedAt": "2026-12-08T14:31:39.254Z",
   "artifacts": [
     {
       "platform": "linux",
       "arch": "amd64",
-      "url": "https://api.biglazycatwriter.top/release/0.4.20/biglazycat-desktop_0.4.20_amd64.deb",
-      "filename": "biglazycat-desktop_0.4.20_amd64.deb",
-      "size": 47158070,
+      "url": "https://api.biglazycatwriter.top/release/0.4.21/biglazycat-desktop_0.4.21_amd64.deb",
+      "filename": "biglazycat-desktop_0.4.21_amd64.deb",
+      "size": 48515736,
       "digestAlgo": "sha256",
-      "digest": "LAmoFPMgYDjDITqt5DP4iYyvoGusNR/ntKUpoOldedM=",
+      "digest": "XGA19R02BuYTzGIhuExZajnMqNoQDBm5mKnsDMUhYQo=",
       "signatureAlgo": "ed25519",
-      "signature": "PHZLC5fJdEjhazY2Fbb2sLT13wXHKUKDvqKLFzGjO+KY/XrBBVUpR7SwmQ0veApcQfCnFvrJv77hHJqv9+dZBw=="
+      "signature": "PDYmuxJV3LucfCHeLbhMnb40V3FCW0noxUwH0MYpShaTuMLCS+AiUkcSE54Z2z99yaXjFUXabAFvvt9h5d5HBQ=="
     }
   ],
   "downloads": [],

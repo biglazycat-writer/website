@@ -1,7 +1,7 @@
 {
   "autoSync": false,
-  "version": "0.4.20",
-  "date": "2026-12-05",
+  "version": "0.4.21",
+  "date": "2026-12-08",
   "fallbackUrl": "https://github.com/biglazycat-writer/biglazycat-release/releases/latest",
   "channels": [
     {
@@ -15,63 +15,53 @@
   ],
   "assets": [
     {
-      "platform": "windows",
-      "name": "安装版本",
-      "url": "https://api.biglazycatwriter.top/release/0.4.20/biglazycat-desktop-0.4.20-windows-amd64-installer.exe",
-      "kind": "installer",
-      "arch": "amd64",
-      "source": "self",
-      "filename": "biglazycat-desktop-0.4.20-windows-amd64-installer.exe",
-      "size": 38601801
-    },
-    {
       "platform": "macos",
       "name": "Apple 芯片版本",
-      "url": "https://api.biglazycatwriter.top/release/0.4.20/biglazycat-desktop-0.4.20-macos-arm64.dmg",
+      "url": "https://api.biglazycatwriter.top/release/0.4.21/biglazycat-desktop-0.4.21-macos-arm64.dmg",
       "kind": "dmg",
       "arch": "arm64",
       "source": "self",
-      "filename": "biglazycat-desktop-0.4.20-macos-arm64.dmg",
-      "size": 50882127
+      "filename": "biglazycat-desktop-0.4.21-macos-arm64.dmg",
+      "size": 51944605
     },
     {
       "platform": "macos",
       "name": "Intel 版本",
-      "url": "https://api.biglazycatwriter.top/release/0.4.20/biglazycat-desktop-0.4.20-macos-amd64.dmg",
+      "url": "https://api.biglazycatwriter.top/release/0.4.21/biglazycat-desktop-0.4.21-macos-amd64.dmg",
       "kind": "dmg",
       "arch": "amd64",
       "source": "self",
-      "filename": "biglazycat-desktop-0.4.20-macos-amd64.dmg",
-      "size": 53082756
+      "filename": "biglazycat-desktop-0.4.21-macos-amd64.dmg",
+      "size": 54054221
     },
     {
       "platform": "linux",
       "name": "AppImage 版本",
-      "url": "https://api.biglazycatwriter.top/release/0.4.20/biglazycat-desktop-0.4.20-x86_64.AppImage",
+      "url": "https://api.biglazycatwriter.top/release/0.4.21/biglazycat-desktop-0.4.21-x86_64.AppImage",
       "kind": "appimage",
       "arch": "amd64",
       "source": "self",
-      "filename": "biglazycat-desktop-0.4.20-x86_64.AppImage",
-      "size": 110803448
+      "filename": "biglazycat-desktop-0.4.21-x86_64.AppImage",
+      "size": 111950328
     },
     {
       "platform": "linux",
       "name": "deb 安装包",
-      "url": "https://api.biglazycatwriter.top/release/0.4.20/biglazycat-desktop_0.4.20_amd64.deb",
+      "url": "https://api.biglazycatwriter.top/release/0.4.21/biglazycat-desktop_0.4.21_amd64.deb",
       "kind": "deb",
       "arch": "amd64",
       "source": "self",
-      "filename": "biglazycat-desktop_0.4.20_amd64.deb",
-      "size": 47158070
+      "filename": "biglazycat-desktop_0.4.21_amd64.deb",
+      "size": 48515736
     },
     {
       "platform": "android",
       "name": "安卓安装包",
-      "url": "https://api.biglazycatwriter.top/release/0.4.20/biglazycat-mobile-v0.4.20-release.apk",
+      "url": "https://api.biglazycatwriter.top/release/0.4.21/biglazycat-mobile-v0.4.21-release.apk",
       "kind": "apk",
       "arch": "arm64",
       "source": "self",
-      "filename": "biglazycat-mobile-v0.4.20-release.apk",
+      "filename": "biglazycat-mobile-v0.4.21-release.apk",
       "size": 43047025
     }
   ]
