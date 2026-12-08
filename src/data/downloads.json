@@ -15,6 +15,16 @@
   ],
   "assets": [
     {
+      "platform": "windows",
+      "name": "安装版本",
+      "url": "https://api.biglazycatwriter.top/release/0.4.21/biglazycat-desktop-0.4.21-windows-amd64-installer.exe",
+      "kind": "installer",
+      "arch": "amd64",
+      "source": "self",
+      "filename": "biglazycat-desktop-0.4.21-windows-amd64-installer.exe",
+      "size": 39170404
+    },
+    {
       "platform": "macos",
       "name": "Apple 芯片版本",
       "url": "https://api.biglazycatwriter.top/release/0.4.21/biglazycat-desktop-0.4.21-macos-arm64.dmg",

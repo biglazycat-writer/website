@@ -4,7 +4,7 @@
   "channel": "stable",
   "name": "大懒猫写作 0.4.21",
   "notes": "优化Agent功能，增加审阅功能",
-  "publishedAt": "2026-12-08T14:31:38.252Z",
+  "publishedAt": "2026-12-08T14:50:03.578Z",
   "artifacts": [
     {
       "platform": "darwin",
@@ -27,6 +27,17 @@
       "digest": "z5E102cZEDxUiQ9WolPtUtWm/vJsVrEVy9MWYg5H4eI=",
       "signatureAlgo": "ed25519",
       "signature": "jq4yITlfqTwu+HJDOrRl2xmV2b1jkBsp9ROC08Wj+ZrFdRCpiFEXOVAir/l1+AE5abYEuyaWLORzP+YkGeE8AQ=="
+    },
+    {
+      "platform": "windows",
+      "arch": "amd64",
+      "url": "https://api.biglazycatwriter.top/release/0.4.21/biglazycat-desktop-0.4.21-windows-amd64-update.zip",
+      "filename": "biglazycat-desktop-0.4.21-windows-amd64-update.zip",
+      "size": 47796722,
+      "digestAlgo": "sha256",
+      "digest": "tEU6P93kawzB7C7eEOm843PKnZEvwhZyi7dAI0Iyz+w=",
+      "signatureAlgo": "ed25519",
+      "signature": "Z4l/oZSA2W6sXdfePn9hTjULqq/aXdzfLdvE4sw9Nv8JV6ZrK8dqV6vJsG8i82mizl8qviRmeW0usVeCkqP7DQ=="
     }
   ],
   "downloads": [
@@ -74,6 +85,15 @@
       "filename": "biglazycat-desktop-0.4.21-x86_64.AppImage",
       "url": "https://api.biglazycatwriter.top/release/0.4.21/biglazycat-desktop-0.4.21-x86_64.AppImage",
       "size": 111950328
+    },
+    {
+      "platform": "windows",
+      "arch": "amd64",
+      "kind": "installer",
+      "name": "安装版本",
+      "filename": "biglazycat-desktop-0.4.21-windows-amd64-installer.exe",
+      "url": "https://api.biglazycatwriter.top/release/0.4.21/biglazycat-desktop-0.4.21-windows-amd64-installer.exe",
+      "size": 39170404
     }
   ],
   "metadata": {}
