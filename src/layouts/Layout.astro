@@ -12,6 +12,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const home = `${base}/${language === 'en-US' ? 'en/' : ''}`;
 const help = `${base}/${language === 'en-US' ? 'en/' : ''}help/`;
 const urls = pageUrls(Astro.site, import.meta.env.BASE_URL, canonicalPath);
+// 当前栏目：帮助文档有几十个深层页面，只比对路径结尾认不出 /help/ 下的子页
+const current = Astro.url.pathname.replace(/\/$/, '');
+const isSection = (name: string) => new RegExp(`/${name}(/|$)`).test(current);
 const root = new URL(import.meta.env.BASE_URL, Astro.site).href;
 const image = new URL(`${base}/portal/screenshots/hero-desktop.webp`, Astro.site).href;
 const graph = [
@@ -30,12 +33,15 @@ const graph = [
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <link rel="icon" href={`${base}/favicon.ico`} />
     <link rel="canonical" href={urls.canonical} />
+    {/* 站点地图在 robots.txt 之外再挂一份：部分抓取器只认 HTML 里的这条声明 */}
+    <link rel="sitemap" type="application/xml" href={`${base}/sitemap.xml`} />
     {!noindex && <><link rel="alternate" hreflang="zh-CN" href={urls.zh} /><link rel="alternate" hreflang="en" href={urls.en} /><link rel="alternate" hreflang="x-default" href={urls.zh} /></>}
     <meta property="og:title" content={title} /><meta property="og:description" content={description} />
     <meta property="og:type" content="website" /><meta property="og:image" content={image} />
     <meta property="og:image:alt" content={english ? 'BigLazyCat Writer desktop writing workspace' : '大懒猫写作桌面写作工作台'} />
     <meta property="og:url" content={urls.canonical} /><meta property="og:site_name" content={english ? 'BigLazyCat Writer' : '大懒猫写作'} />
     <meta property="og:locale" content={english ? 'en_US' : 'zh_CN'} />
+    <meta property="og:locale:alternate" content={english ? 'zh_CN' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={image} />
     {seo.verification.google && <meta name="google-site-verification" content={seo.verification.google} />}
     {seo.verification.bing && <meta name="msvalidate.01" content={seo.verification.bing} />}
@@ -44,18 +50,30 @@ const graph = [
   </head>
   <body class={styles.page}>
     <a class="skip" href="#main">{english ? 'Skip to content' : '跳到正文'}</a>
-    <header class="site-header">
+    <header class="site-header" data-open="false">
       <a class="brand" href={home}><img src={`${base}/logo.png`} width="36" height="36" alt="" />{english ? 'BigLazyCat Writer' : '大懒猫写作'}</a>
-      <nav aria-label={english ? 'Navigation' : '站点导航'}>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label={english ? 'Open menu' : '打开导航菜单'}
+        data-label-open={english ? 'Open menu' : '打开导航菜单'}
+        data-label-close={english ? 'Close menu' : '关闭导航菜单'}
+      >
+        <span class="nav-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label={english ? 'Navigation' : '站点导航'}>
         <a href={`${home}#features`}>{english ? 'Features' : '特色'}</a>
-        <a href={`${home}plugins/`} aria-current={Astro.url.pathname.replace(/\/$/,'').endsWith('/plugins') ? 'page' : undefined}>{english ? 'Plugins' : '插件'}</a>
+        <a href={`${home}plugins/`} aria-current={isSection('plugins') ? 'page' : undefined}>{english ? 'Plugins' : '插件'}</a>
         <a href={`${home}#download`}>{english ? 'Download' : '下载'}</a>
         <a href={`${home}#purchase`}>{english ? 'License' : '购买'}</a>
-        <a href={`${home}changelog/`} aria-current={Astro.url.pathname.replace(/\/$/,'').endsWith('/changelog') ? 'page' : undefined}>{english ? 'Release notes' : '发布日志'}</a>
-        <a href={help}>{english ? 'Help' : '帮助'}</a>
-        <a href={noindex ? `${base}/${english ? '' : 'en/'}` : new URL(english ? urls.zh : urls.en).pathname}>{english ? '中文' : 'English'}</a>
+        <a href={`${home}changelog/`} aria-current={isSection('changelog') ? 'page' : undefined}>{english ? 'Release notes' : '发布日志'}</a>
+        <a href={help} aria-current={isSection('help') ? 'page' : undefined}>{english ? 'Help' : '帮助'}</a>
+        <a class="nav-lang" href={noindex ? `${base}/${english ? '' : 'en/'}` : new URL(english ? urls.zh : urls.en).pathname}>{english ? '中文' : 'English'}</a>
       </nav>
     </header>
+    <div class="nav-scrim" hidden></div>
     <main id="main"><slot /></main>
     <div class="product-links"><a href={`${home}faq/`}>{english ? 'Product FAQ' : '产品常见问题'}</a><a href={`${home}help/intro/about/`}>{english ? 'About the product' : '关于产品'}</a><a href={`${home}help/intro/changelog/`}>{english ? 'Release notes' : '更新记录'}</a></div>
     <footer class="site-footer"><a href={help}>{english ? 'Documentation' : '使用帮助'}</a>{downloads.channels.map(channel => <a href={channel.url}>{channel.name}</a>)}<a href="mailto:biglazycatwriter@163.com">biglazycatwriter@163.com</a><p>© {new Date().getFullYear()} {english ? 'BigLazyCat Writer' : '大懒猫写作'}</p></footer>
@@ -63,6 +81,91 @@ const graph = [
   </body>
 </html>
 <style is:global>
-  *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}a{color:inherit}button{font:inherit}img{max-width:100%;height:auto}figure{margin:0}.site-header{position:sticky;top:0;z-index:100;background:rgba(242,242,240,.96);border-bottom:1px solid #e2e2e0;padding:18px max(24px,calc((100vw - 1280px)/2));display:flex;justify-content:space-between;gap:24px;align-items:center}.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;white-space:nowrap}nav{display:flex;flex-wrap:wrap;gap:22px;font-size:14px}nav a{text-decoration:none}nav a:hover{color:#2f4b7c}.site-footer{text-align:center;padding:54px 20px;border-top:1px solid #e2e2e0;font-size:14px;color:#6b6b70}.site-footer a{display:inline-block;margin:8px 12px}.skip{position:absolute;top:-100px}.skip:focus{top:8px;z-index:200;background:white;padding:12px}section[id]{scroll-margin-top:100px}@media(max-width:800px){.site-header{flex-direction:column;gap:14px;padding:12px 16px}nav{gap:16px;font-size:13px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}a{color:inherit}button{font:inherit}img{max-width:100%;height:auto}figure{margin:0}
+  .site-header{position:sticky;top:0;z-index:100;background:rgba(242,242,240,.96);border-bottom:1px solid #e2e2e0;padding:18px max(24px,calc((100vw - 1280px)/2));display:flex;justify-content:space-between;gap:24px;align-items:center}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .site-nav{display:flex;flex-wrap:wrap;gap:22px;font-size:14px}
+  .site-nav a{text-decoration:none}
+  .site-nav a:hover{color:#2f4b7c}
+  /* 汉堡与遮罩只在窄屏出现，桌面端由下面的断点规则打开 */
+  .nav-toggle{display:none}
+  .nav-scrim[hidden]{display:none}
+  .site-footer{text-align:center;padding:54px 20px;border-top:1px solid #e2e2e0;font-size:14px;color:#6b6b70}.site-footer a{display:inline-block;margin:8px 12px}
+  .skip{position:absolute;top:-100px}.skip:focus{top:8px;z-index:200;background:white;padding:12px}
+  section[id]{scroll-margin-top:100px}
+  @keyframes navPanelIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  @keyframes navScrimIn{from{opacity:0}to{opacity:1}}
+
+  /* 窄屏：品牌在左、汉堡在右，七条链接收进下拉面板。
+     原先把链接换行挤在品牌下面，两三行参差不齐、每条只有十几像素高，手机上根本点不准。 */
+  @media(max-width:800px){
+    .site-header{padding:10px 14px;gap:12px}
+    .brand{font-size:15px;gap:8px}
+    .brand img{width:30px;height:30px}
+    .nav-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin-left:auto;padding:0;border:1px solid #dcdcd8;border-radius:11px;background:#fff;color:#18181a;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s ease,border-color .2s ease}
+    .nav-toggle:active{background:#ececea}
+    .nav-toggle:focus-visible{outline:2px solid #2f4b7c;outline-offset:2px}
+    .nav-bars{position:relative;display:block;width:18px;height:14px}
+    .nav-bars span{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:currentColor;transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .16s ease}
+    .nav-bars span:nth-child(1){top:0}
+    .nav-bars span:nth-child(2){top:6px}
+    .nav-bars span:nth-child(3){top:12px}
+    .site-header[data-open="true"] .nav-bars span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+    .site-header[data-open="true"] .nav-bars span:nth-child(2){opacity:0}
+    .site-header[data-open="true"] .nav-bars span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+    .site-nav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;flex-wrap:nowrap;gap:2px;padding:8px 10px 14px;background:#f7f7f5;border-bottom:1px solid #e2e2e0;box-shadow:0 22px 40px -26px rgba(24,24,26,.55);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;font-size:16px}
+    .site-header[data-open="true"] .site-nav{display:flex;animation:navPanelIn .26s cubic-bezier(.16,1,.3,1) both}
+    .site-nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:10px;font-weight:600;letter-spacing:.01em;color:#2b2b30;transition:background-color .18s ease,color .18s ease}
+    .site-nav a:active{background:#e9e9e6}
+    .site-nav a[aria-current="page"]{color:#2f4b7c;background:#e7ecf6}
+    /* 语言切换从内容导航里摘出来，压在面板最下方单独一行 */
+    .site-nav a.nav-lang{margin-top:6px;padding-top:0;border-top:1px solid #e4e4e0;border-radius:0 0 10px 10px;color:#6b6b70}
+
+    .nav-scrim{position:fixed;inset:0;z-index:99;background:rgba(24,24,26,.32);animation:navScrimIn .22s ease both}
+    html.nav-open body{overflow:hidden}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <style>.product-links{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;padding:24px;font-size:14px}</style>
+<script>
+  // 窄屏菜单：一枚按钮开合，纯原生实现——这层壳子不值得为它背一个 React 运行时。
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const toggle = header?.querySelector<HTMLButtonElement>('.nav-toggle');
+  const nav = header?.querySelector<HTMLElement>('.site-nav');
+  const scrim = document.querySelector<HTMLElement>('.nav-scrim');
+
+  if (header && toggle && nav) {
+    const mobileQuery = window.matchMedia('(max-width: 800px)');
+
+    const setOpen = (open: boolean) => {
+      header.dataset.open = open ? 'true' : 'false';
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '');
+      if (scrim) scrim.hidden = !open;
+      // 面板铺在页面之上，底下不能再跟着滚
+      document.documentElement.classList.toggle('nav-open', open);
+    };
+
+    toggle.addEventListener('click', () => setOpen(header.dataset.open !== 'true'));
+
+    // 点任意一条链接就收起：同页锚点不会触发导航，面板必须自己关
+    nav.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+
+    scrim?.addEventListener('click', () => setOpen(false));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.dataset.open === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    // 转屏或拉宽到桌面断点：面板已经没有意义，顺手收起并还原按钮状态
+    mobileQuery.addEventListener('change', (event) => {
+      if (!event.matches) setOpen(false);
+    });
+  }
+</script>

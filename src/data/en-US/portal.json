@@ -54,6 +54,10 @@
       "pauseLabel": "Pause",
       "replayLabel": "Replay"
     },
+    "video": {
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen"
+    },
     "title": "The right tool for every step",
     "subtitle": "The tools you actually reach for when writing 3,000 words a day.",
     "shots": {

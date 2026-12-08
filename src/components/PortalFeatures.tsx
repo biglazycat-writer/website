@@ -13,6 +13,8 @@ import {
   ImagePlus,
   Layers,
   ListTree,
+  Maximize,
+  Minimize,
   Network,
   Pause,
   PenLine,
@@ -83,8 +85,90 @@ const CLIP = {
  * 双栏演示：封面先占位，左下角一枚播放按钮引导点击。
  * 播放中按钮淡出，鼠标移上去（或键盘聚焦）才重新出现，方便暂停。
  */
-function ClipPlayer({ play, pause }: { play: string; pause: string }) {
+
+/** iOS / iPadOS 的 video 上有 webkitEnterFullscreen，但元素级 requestFullscreen 不生效 */
+type WebkitVideo = HTMLVideoElement & {
+  webkitEnterFullscreen?: () => void;
+  webkitExitFullscreen?: () => void;
+};
+
+function isAppleMobile() {
+  if (typeof navigator === "undefined") return false;
+  // iPadOS 13 起 UA 伪装成 Macintosh，只能靠触点数认出来
+  return /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+}
+
+/**
+ * 视频全屏：手机上是这枚按钮唯一存在的意义——页内那点尺寸看不清界面文字。
+ * 两套路径：iOS / 微信内置浏览器只认 video 元素的原生播放器（webkitEnterFullscreen，
+ * 系统自带控制条，退出也由系统接管）；其余浏览器把外框整块 requestFullscreen，
+ * 保留站内的黑底、圆角和等比完整显示，同时临时打开原生控制条以便拖动进度。
+ */
+function useVideoFullscreen() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [isFull, setIsFull] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current as WebkitVideo | null;
+    if (!video) return;
+    // 元素级全屏退出后要把控制条收回去，页内那点尺寸不需要它
+    const onFrameChange = () => {
+      const active = document.fullscreenElement != null && document.fullscreenElement === frameRef.current;
+      setIsFull(active);
+      if (!active) video.controls = false;
+    };
+    const onBegin = () => setIsFull(true);
+    const onEnd = () => setIsFull(false);
+    document.addEventListener("fullscreenchange", onFrameChange);
+    video.addEventListener("webkitbeginfullscreen", onBegin);
+    video.addEventListener("webkitendfullscreen", onEnd);
+    return () => {
+      document.removeEventListener("fullscreenchange", onFrameChange);
+      video.removeEventListener("webkitbeginfullscreen", onBegin);
+      video.removeEventListener("webkitendfullscreen", onEnd);
+    };
+  }, []);
+
+  const toggle = () => {
+    const video = videoRef.current as WebkitVideo | null;
+    const frame = frameRef.current;
+    if (!video) return;
+    if (isFull) {
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+      else video.webkitExitFullscreen?.();
+      return;
+    }
+    if (isAppleMobile() && video.webkitEnterFullscreen) {
+      video.webkitEnterFullscreen();
+      return;
+    }
+    if (frame?.requestFullscreen) {
+      video.controls = true;
+      void frame.requestFullscreen().catch(() => {
+        video.controls = false;
+        video.webkitEnterFullscreen?.();
+      });
+      return;
+    }
+    video.webkitEnterFullscreen?.();
+  };
+
+  return { videoRef, frameRef, isFull, toggle };
+}
+
+function ClipPlayer({
+  play,
+  pause,
+  fullscreen,
+  exitFullscreen,
+}: {
+  play: string;
+  pause: string;
+  fullscreen: string;
+  exitFullscreen: string;
+}) {
+  const { videoRef, frameRef, isFull, toggle: toggleFullscreen } = useVideoFullscreen();
   const [playing, setPlaying] = useState(false);
 
   // 滚出视野就暂停：读者已经滑到下一节，没必要继续解码和耗电
@@ -113,7 +197,7 @@ function ClipPlayer({ play, pause }: { play: string; pause: string }) {
   };
 
   return (
-    <span className={styles.clipFrame}>
+    <div className={styles.clipFrame} ref={frameRef}>
       <video
         ref={videoRef}
         className={styles.clipVideo}
@@ -147,7 +231,16 @@ function ClipPlayer({ play, pause }: { play: string; pause: string }) {
         {playing ? <Pause size={14} /> : <Play size={14} />}
         {!playing && <span>{play}</span>}
       </button>
-    </span>
+      <button
+        type="button"
+        className={styles.clipFull}
+        aria-label={isFull ? exitFullscreen : fullscreen}
+        title={isFull ? exitFullscreen : fullscreen}
+        onClick={toggleFullscreen}
+      >
+        {isFull ? <Minimize size={14} /> : <Maximize size={14} />}
+      </button>
+    </div>
   );
 }
 
@@ -176,14 +269,18 @@ function HeroStage({
   playLabel,
   pauseLabel,
   replayLabel,
+  fullscreen,
+  exitFullscreen,
 }: {
   alt: string;
   altMobile: string;
   playLabel: string;
   pauseLabel: string;
   replayLabel: string;
+  fullscreen: string;
+  exitFullscreen: string;
 }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const { videoRef, frameRef, isFull, toggle: toggleFullscreen } = useVideoFullscreen();
   const [phase, setPhase] = useState<Phase>("idle");
   // 视频真正出帧之后才淡入：加载中留着静态截图，点击不会先被一片黑打断
   const [revealed, setRevealed] = useState(false);
@@ -227,9 +324,19 @@ function HeroStage({
   // 画面里不再放文字说明，只有键盘/读屏需要知道这枚按钮此刻是干什么的
   const actionLabel = phase === "ended" ? replayLabel : playLabel;
 
+  // 全屏是「放大看」的入口，没播过就先播：否则全屏里只剩一张静止的封面
+  const goFullscreen = () => {
+    if (!isFull && (phase === "idle" || phase === "ended")) {
+      setPhase("loading");
+      start();
+    }
+    toggleFullscreen();
+  };
+
   return (
     <div
       className={styles.heroDevices}
+      ref={frameRef}
       data-active={phase === "idle" ? "false" : "true"}
       data-revealed={revealed ? "true" : "false"}
     >
@@ -299,6 +406,15 @@ function HeroStage({
           <Pause size={12} strokeWidth={2.4} />
           {pauseLabel}
         </span>
+      </button>
+      <button
+        type="button"
+        className={styles.heroFull}
+        aria-label={isFull ? exitFullscreen : fullscreen}
+        title={isFull ? exitFullscreen : fullscreen}
+        onClick={goFullscreen}
+      >
+        {isFull ? <Minimize size={15} /> : <Maximize size={15} />}
       </button>
     </div>
   );
@@ -524,6 +640,8 @@ export function PortalFeatures() {
             playLabel={t("features.hero.playLabel")}
             pauseLabel={t("features.hero.pauseLabel")}
             replayLabel={t("features.hero.replayLabel")}
+            fullscreen={t("features.video.fullscreen")}
+            exitFullscreen={t("features.video.exitFullscreen")}
           />
         </motion.div>
         {/* 首屏底部滚动提示：截图下沿预留的 48px 空隙正好容纳它 */}
@@ -587,7 +705,12 @@ export function PortalFeatures() {
             return (
               <motion.figure key="dual" className={`${styles.shotBand} ${styles[variant.band]}`} {...shotReveal}>
                 <div className={`${styles.shotRow} ${styles[variant.row]}`}>
-                  <ClipPlayer play={t("features.shots.dual.play")} pause={t("features.shots.dual.pause")} />
+                  <ClipPlayer
+                    play={t("features.shots.dual.play")}
+                    pause={t("features.shots.dual.pause")}
+                    fullscreen={t("features.video.fullscreen")}
+                    exitFullscreen={t("features.video.exitFullscreen")}
+                  />
                   <figcaption className={`${styles.shotIntro} ${styles[variant.intro]}`}>
                     <h3>{t("features.shots.dual.title")}</h3>
                     <p>{t("features.shots.dual.desc")}</p>

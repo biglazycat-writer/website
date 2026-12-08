@@ -54,6 +54,10 @@
       "pauseLabel": "暂停",
       "replayLabel": "重新播放"
     },
+    "video": {
+      "fullscreen": "全屏观看",
+      "exitFullscreen": "退出全屏"
+    },
     "title": "每个环节，都有趁手的工具",
     "subtitle": "不谈概念，只说一天写三千字真正会用到的那些。",
     "shots": {
