@@ -16,6 +16,31 @@ Versions 0.4.7, 0.4.8 and 0.4.10 were never released on their own: their changes
 shipped inside 0.4.9 and 0.4.11, which is why the list skips those numbers.
 -->
 
+## 0.4.21 · 2026-12-08
+
+### New
+- Rewrite review: the toolbar adds "Rewrite whole document", and selected text offers "AI rewrite selection". The AI only proposes changes; you weigh them in the body, where the original is struck through and the proposal underlined.
+- Each change can be accepted, rejected, rewritten or refined; a whole document can be accepted in one edit that undoes in one step.
+- Proposals are saved with the document, so closing the review or reopening the document picks up where you left off. A spot whose text, formatting or comments changed underneath is marked "Needs check" instead of being written.
+- The Agent gains a "Review edits" permission: it touches only the document you referenced and opened, and only proposes rewrites. The other two levels are now "Confirm before changes" and "Full access".
+- Long conversations compact themselves: near the context limit, history becomes a handover summary that keeps goals, settled decisions and open items, so the task continues. Old tool results leave the context and are re-read by range when needed.
+- The per-turn usage panel shows input, output, cache hits, reasoning, model requests, context compactions and time.
+- Services that only expose the Responses API work now: point the Base URL at `/v1/responses` and requests switch to that protocol.
+- The AI image workbench is rebuilt: tasks show progress and saved count, and you can stop one, keep partial results, reuse its settings or regenerate. Images land in the asset library.
+- Model settings take several models at once, or every model the endpoint returns, with context capacity bounded by the limit the API reports.
+- The Agent composer inserts prompt templates from the prompt library, and a referenced file opens in the creation area with one click.
+
+### Improved
+- Agent tool arguments are validated against the full JSON Schema (enums, ranges, lengths, patterns, oneOf and more), with every problem listed at once. Canvas batches report style errors by operation index and still commit as one transaction.
+- Reading a Word document beyond the byte budget returns a structural preview plus a continuation link, instead of a half-cut node.
+- Web fetch returns the complete extracted text by default and continues by offset when a range is requested.
+- The third-party model notice is a hint in settings now, not a checkbox required before every use.
+- Connection and context-limit messages are one line each, and an unknown limit says plainly to enter the capacity the service actually runs.
+
+### Fixed
+- Fixed code block cards being nearly invisible in the light Breeze Magazine theme.
+- Fixed a missing npm reporting only a generic error; it now shows the actual path and the error output.
+
 ## 0.4.20 · 2026-12-05
 
 ### New
