@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T15:09:32Z",
+  "updatedAt": "2026-12-25T08:26:19Z",
   "plugins": [
     {
       "id": "blc-plugin-publish",
@@ -99,15 +99,28 @@
       "id": "blc-export-book",
       "name": "排版导出",
       "nameEn": "Typeset & export",
-      "description": "让文字拥有成品的样子。把文章变成长图，把一个文件夹变成一本书。",
-      "descriptionEn": "Make something you can hold on to. Turn an article into a designed page, or a folder of chapters into a book.",
+      "description": "让文字拥有成品的样子。把文章做成社交卡片与长图，把一个文件夹变成一本书。",
+      "descriptionEn": "Make something you can hold on to. Turn an article into social cards or a designed page, or a folder of chapters into a book.",
       "author": "大懒猫写作",
       "category": "export",
       "icon": "book",
-      "features": ["PDF · Word · EPUB", "长图与海报", "内置离线字体与排版引擎"],
-      "featuresEn": ["PDF · Word · EPUB", "Posters & images", "Offline fonts & typesetting"],
+      "features": ["PDF · Word · EPUB", "16 套社交卡片主题", "自由画布二次微调", "内置离线字体与排版引擎"],
+      "featuresEn": ["PDF · Word · EPUB", "16 social card themes", "Free-form canvas editing", "Offline fonts & typesetting"],
       "homepage": "https://github.com/biglazycat-writer/blc-export-book",
       "releases": [
+        {
+          "version": "0.2.1",
+          "minimumClientVersion": "0.4.10",
+          "apiVersion": 1,
+          "minimumApiRevision": 7,
+          "platforms": ["windows/amd64", "windows/arm64", "darwin/amd64", "darwin/arm64", "linux/amd64", "linux/arm64"],
+          "size": 87747019,
+          "sha256": "a148c0ab7e00965b6abc92230a3e264c6d1ce096923648e4637f2ee08388ffe3",
+          "downloads": [
+            {"id": "official", "name": "官网", "nameEn": "Official mirror", "url": "https://biglazycatwriter.top/plugins/packages/blc-export-book-0.2.1.tgz"},
+            {"id": "github", "name": "GitHub", "nameEn": "GitHub", "url": "https://github.com/biglazycat-writer/blc-export-book/releases/download/v0.2.1/blc-export-book-0.2.1.tgz"}
+          ]
+        },
         {
           "version": "0.1.5",
           "minimumClientVersion": "0.4.10",

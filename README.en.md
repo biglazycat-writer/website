@@ -34,7 +34,7 @@ The site also offers browser-based tools: WeChat article formatting, online slid
 | Project | What it is |
 | --- | --- |
 | [biglazycat-release](https://github.com/biglazycat-writer/biglazycat-release) | Desktop and mobile installers, version history and update manifests |
-| [blc-export-book](https://github.com/biglazycat-writer/blc-export-book) | Typeset export: articles and folders to PDF / Word / EPUB / HTML / PNG |
+| [blc-export-book](https://github.com/biglazycat-writer/blc-export-book) | Typeset export: books to PDF / Word / EPUB / HTML, articles to social cards |
 | [blc-plugin-publish](https://github.com/biglazycat-writer/blc-plugin-publish) | WeChat article formatting and draft publishing |
 | [blc-plugin-sdk](https://github.com/biglazycat-writer/blc-plugin-sdk) | Official plugin SDK |
 | [blc-plugin-template](https://github.com/biglazycat-writer/blc-plugin-template) | Ready-to-run plugin template |

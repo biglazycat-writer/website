@@ -34,7 +34,7 @@
 | 项目 | 说明 |
 | --- | --- |
 | [biglazycat-release](https://github.com/biglazycat-writer/biglazycat-release) | 桌面版与移动版安装包、历史版本与更新清单 |
-| [blc-export-book](https://github.com/biglazycat-writer/blc-export-book) | 排版导出：文章与文件夹生成 PDF / Word / EPUB / HTML / PNG |
+| [blc-export-book](https://github.com/biglazycat-writer/blc-export-book) | 排版导出：书籍生成 PDF / Word / EPUB / HTML，文章一键制作社交卡片与长图 |
 | [blc-plugin-publish](https://github.com/biglazycat-writer/blc-plugin-publish) | 微信公众号排版与草稿发布 |
 | [blc-plugin-sdk](https://github.com/biglazycat-writer/blc-plugin-sdk) | 官方插件 SDK |
 | [blc-plugin-template](https://github.com/biglazycat-writer/blc-plugin-template) | 插件模板工程 |
